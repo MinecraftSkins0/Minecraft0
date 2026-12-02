@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Admin Panel — Minecraft Skin Gallery</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Outfit:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <!-- Password-Protected Login View -->
+    <div class="admin-login-wrap" id="admin-login-view">
+      <div class="admin-login-card">
+        <a href="index.html" class="brand-link" style="margin-bottom: 20px;">
+          <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <rect width="32" height="32" rx="7" fill="#1A172B" />
+            <path d="M16 6L25 11L16 16L7 11L16 6Z" fill="#22D3EE" />
+            <path d="M7 11L16 16V26L7 21V11Z" fill="#8B5CF6" />
+            <path d="M25 11L16 16V26L25 21V11Z" fill="#5B21B6" />
+          </svg>
+          <span>Minecraft Skin Gallery</span>
+        </a>
+
+        <h1 class="admin-login-title">Admin Sign In</h1>
+        <p class="admin-login-sub">
+          Enter the admin password to manage skins, site copy, and static JSON exports.
+        </p>
+
+        <div class="admin-notice is-error" id="login-error-box" hidden></div>
+
+        <form id="admin-login-form">
+          <div class="form-field">
+            <label for="admin-password-input" class="form-label">Admin Password</label>
+            <input
+              type="password"
+              id="admin-password-input"
+              class="form-input"
+              placeholder="Enter admin password"
+              autocomplete="current-password"
+              required
+            />
+            <span class="form-hint">
+              Default starter password in <code>README.md</code>: <code>craftadmin2026</code>
+            </span>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width: 100%;">
+            Unlock Admin Dashboard
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Authenticated Admin Dashboard -->
+    <div class="admin-shell" id="admin-dashboard-view" hidden>
+      <header class="admin-topbar">
+        <div class="container admin-topbar-inner">
+          <a href="index.html" class="brand-link">
+            <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+              <rect width="32" height="32" rx="7" fill="#1A172B" />
+              <path d="M16 6L25 11L16 16L7 11L16 6Z" fill="#22D3EE" />
+              <path d="M7 11L16 16V26L7 21V11Z" fill="#8B5CF6" />
+              <path d="M25 11L16 16V26L25 21V11Z" fill="#5B21B6" />
+            </svg>
+            <span>Gallery Admin</span>
+          </a>
+
+          <div class="header-actions">
+            <a href="index.html" class="btn btn-secondary btn-sm">View Public Site</a>
+            <button type="button" class="btn btn-ghost btn-sm" id="admin-logout-btn">Sign Out</button>
+          </div>
+        </div>
+      </header>
+
+      <div class="container">
+        <div class="admin-tabs-bar" role="tablist" aria-label="Admin sections">
+          <button type="button" class="admin-tab-btn is-active" data-tab="add-skin">
+            Add New Skin
+          </button>
+          <button type="button" class="admin-tab-btn" data-tab="manage-skins">
+            Manage Skins (<span class="tabular-nums" id="admin-skin-count">0</span>)
+          </button>
+          <button type="button" class="admin-tab-btn" data-tab="site-settings">
+            Website Settings
+          </button>
+          <button type="button" class="admin-tab-btn" data-tab="publish-sync">
+            Export &amp; GitHub Publish
+          </button>
+        </div>
+      </div>
+
+      <main class="admin-main">
+        <div class="container">
+          <div class="admin-notice" id="draft-status-banner">
+            <strong>Static Hosting Note:</strong> Edits made here are saved in your browser's local draft
+            (<code>localStorage</code>) so you can prepare updates safely. Because GitHub Pages is static,
+            visitors only see changes after you export <code>data/skins.json</code> (or commit via the
+            GitHub Publish tab) to your repository.
+          </div>
+
+          <!-- Panel A: Add / Edit Skin -->
+          <section class="admin-panel is-active" id="panel-add-skin">
+            <div class="admin-grid-2">
+              <div class="admin-card">
+                <h2 class="section-title" style="font-size: 20px; margin-bottom: 18px;" id="skin-form-heading">
+                  Add New Skin
+                </h2>
+
+                <form id="skin-entry-form">
+                  <input type="hidden" id="edit-skin-id" value="" />
+
+                  <div class="form-grid">
+                    <div class="form-field">
+                      <label for="skin-title-input" class="form-label">Skin Title</label>
+                      <input
+                        type="text"
+                        id="skin-title-input"
+                        class="form-input"
+                        placeholder="e.g., Obsidian Knight"
+                        required
+                      />
+                    </div>
+
+                    <div class="form-field">
+                      <label for="skin-category-input" class="form-label">Category</label>
+                      <select id="skin-category-input" class="form-select" required></select>
+                    </div>
+
+                    <div class="form-field">
+                      <label for="skin-model-input" class="form-label">Arm Model</label>
+                      <select id="skin-model-input" class="form-select">
+                        <option value="Classic">Classic (4px arms)</option>
+                        <option value="Slim">Slim (3px arms)</option>
+                      </select>
+                    </div>
+
+                    <div class="form-field" style="justify-content: flex-end;">
+                      <label class="checkbox-row" style="margin-top: 24px;">
+                        <input type="checkbox" id="skin-featured-input" />
+                        <span>Mark as Featured Skin</span>
+                      </label>
+                    </div>
+
+                    <div class="form-field full-span">
+                      <label for="skin-desc-input" class="form-label">Description</label>
+                      <textarea
+                        id="skin-desc-input"
+                        class="form-textarea"
+                        placeholder="Describe the outfit, colors, and details..."
+                        required
+                      ></textarea>
+                    </div>
+
+                    <div class="form-field">
+                      <label for="skin-png-file" class="form-label">Upload Minecraft Skin PNG (64×64)</label>
+                      <input
+                        type="file"
+                        id="skin-png-file"
+                        class="form-input"
+                        accept="image/png"
+                      />
+                      <span class="form-hint">Or paste a direct download URL below.</span>
+                    </div>
+
+                    <div class="form-field">
+                      <label for="skin-preview-file" class="form-label">Upload Preview Image (Optional)</label>
+                      <input
+                        type="file"
+                        id="skin-preview-file"
+                        class="form-input"
+                        accept="image/png,image/jpeg,image/webp"
+                      />
+                      <span class="form-hint">If omitted, a 3D preview is auto-rendered from the skin PNG.</span>
+                    </div>
+
+                    <div class="form-field full-span">
+                      <label for="skin-download-url" class="form-label">Custom Download URL or Repo Path</label>
+                      <input
+                        type="text"
+                        id="skin-download-url"
+                        class="form-input"
+                        placeholder="assets/skins/my-skin.png or https://..."
+                      />
+                    </div>
+
+                    <div class="form-field full-span">
+                      <label for="skin-preview-url" class="form-label">Preview Image URL or Repo Path</label>
+                      <input
+                        type="text"
+                        id="skin-preview-url"
+                        class="form-input"
+                        placeholder="assets/previews/my-skin.jpg or auto-generated"
+                      />
+                    </div>
+                  </div>
+
+                  <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px;">
+                    <button type="submit" class="btn btn-primary" id="skin-submit-btn">
+                      Publish to Draft
+                    </button>
+                    <button type="button" class="btn btn-secondary" id="skin-cancel-edit-btn" hidden>
+                      Cancel Edit
+                    </button>
+                  </div>
+                </form>
+              </div>
+
+              <div class="admin-card">
+                <h3 class="section-title" style="font-size: 17px; margin-bottom: 14px;">Live Card Preview</h3>
+                <div class="skin-card" style="max-width: 360px;">
+                  <div class="skin-card-media">
+                    <img id="live-preview-img" src="assets/previews/amethyst-warden.jpg" alt="Live preview" />
+                  </div>
+                  <div class="skin-card-body">
+                    <div class="skin-card-meta" id="live-preview-meta">Gaming · Classic</div>
+                    <h4 class="skin-card-title" id="live-preview-title">New Skin Title</h4>
+                  </div>
+                </div>
+                <p class="form-hint" style="margin-top: 14px;">
+                  When you upload a 64×64 PNG skin file, you can commit both the PNG and auto-rendered
+                  preview directly via the GitHub Publish tab, or save the generated JSON for manual commit.
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <!-- Panel B: Manage Skins -->
+          <section class="admin-panel" id="panel-manage-skins">
+            <div class="section-header" style="margin-bottom: 18px;">
+              <div>
+                <h2 class="section-title" style="font-size: 20px;">Manage Skins</h2>
+                <p class="section-desc">Edit titles, descriptions, categories, URLs, or toggle featured status.</p>
+              </div>
+              <button type="button" class="btn btn-ghost btn-sm" id="reset-draft-btn">
+                Reset Draft to Live JSON
+              </button>
+            </div>
+            <div class="admin-skins-list" id="admin-skins-list"></div>
+          </section>
+
+          <!-- Panel C: Website Settings -->
+          <section class="admin-panel" id="panel-site-settings">
+            <div class="admin-card" style="max-width: 760px;">
+              <h2 class="section-title" style="font-size: 20px; margin-bottom: 18px;">Website Settings</h2>
+              <form id="site-settings-form">
+                <div class="form-grid">
+                  <div class="form-field">
+                    <label for="setting-site-title" class="form-label">Website Title</label>
+                    <input type="text" id="setting-site-title" class="form-input" required />
+                  </div>
+                  <div class="form-field">
+                    <label for="setting-logo-text" class="form-label">Header Logo Text</label>
+                    <input type="text" id="setting-logo-text" class="form-input" required />
+                  </div>
+                  <div class="form-field full-span">
+                    <label for="setting-hero-heading" class="form-label">Hero Heading</label>
+                    <input type="text" id="setting-hero-heading" class="form-input" required />
+                  </div>
+                  <div class="form-field full-span">
+                    <label for="setting-hero-subtitle" class="form-label">Hero Description</label>
+                    <textarea id="setting-hero-subtitle" class="form-textarea" required></textarea>
+                  </div>
+                  <div class="form-field">
+                    <label for="setting-featured-title" class="form-label">Featured Section Title</label>
+                    <input type="text" id="setting-featured-title" class="form-input" required />
+                  </div>
+                  <div class="form-field">
+                    <label for="setting-hero-skin" class="form-label">Hero Featured Skin</label>
+                    <select id="setting-hero-skin" class="form-select"></select>
+                  </div>
+                  <div class="form-field">
+                    <label for="setting-contact-email" class="form-label">Contact Email</label>
+                    <input type="email" id="setting-contact-email" class="form-input" />
+                  </div>
+                  <div class="form-field">
+                    <label for="setting-new-password" class="form-label">Change Admin Password (Optional)</label>
+                    <input
+                      type="password"
+                      id="setting-new-password"
+                      class="form-input"
+                      placeholder="Leave blank to keep current"
+                    />
+                  </div>
+                  <div class="form-field full-span">
+                    <label for="setting-about-text" class="form-label">Footer About Text</label>
+                    <textarea id="setting-about-text" class="form-textarea"></textarea>
+                  </div>
+                  <div class="form-field full-span" style="border-top: 1px solid var(--border-subtle); padding-top: 16px; margin-top: 4px;">
+                    <label class="checkbox-row">
+                      <input type="checkbox" id="setting-show-tutorial-embed" checked />
+                      <span>Show Embedded View in "How to Download" Section</span>
+                    </label>
+                  </div>
+                  <div class="form-field">
+                    <label for="setting-tutorial-embed-url" class="form-label">How to Download Video URL (YouTube / Vimeo)</label>
+                    <input
+                      type="text"
+                      id="setting-tutorial-embed-url"
+                      class="form-input"
+                      placeholder="https://www.youtube.com/watch?v=... or https://vimeo.com/..."
+                    />
+                    <span class="form-hint">
+                      Paste any YouTube, Vimeo, or direct <code>.mp4</code> URL to embed in 16:9.
+                    </span>
+                  </div>
+                  <div class="form-field">
+                    <label for="setting-tutorial-embed-title" class="form-label">Embed Caption / Title</label>
+                    <input
+                      type="text"
+                      id="setting-tutorial-embed-title"
+                      class="form-input"
+                      placeholder="Quick Skin Setup Guide"
+                    />
+                  </div>
+                </div>
+                <button type="submit" class="btn btn-primary">Save Settings to Draft</button>
+              </form>
+            </div>
+          </section>
+
+          <!-- Panel D: Export, Import & GitHub Publishing -->
+          <section class="admin-panel" id="panel-publish-sync">
+            <div class="admin-grid-2">
+              <div class="admin-card">
+                <h2 class="section-title" style="font-size: 20px; margin-bottom: 12px;">
+                  1. Export or Import <code>data/skins.json</code>
+                </h2>
+                <p class="section-desc" style="margin-bottom: 18px;">
+                  Download your updated catalog JSON and replace <code>data/skins.json</code> in your GitHub
+                  repository, then commit and push. GitHub Pages automatically redeploys within 1–2 minutes.
+                </p>
+
+                <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 24px;">
+                  <button type="button" class="btn btn-primary" id="export-json-btn">
+                    Download data/skins.json
+                  </button>
+                  <label class="btn btn-secondary" style="cursor: pointer;">
+                    Import JSON File
+                    <input type="file" id="import-json-input" accept="application/json,.json" hidden />
+                  </label>
+                </div>
+
+                <h3 class="section-title" style="font-size: 16px; margin-bottom: 10px;">
+                  How to Publish Updates Manually
+                </h3>
+                <ol style="margin: 0; padding-left: 18px; color: var(--text-secondary); font-size: 14px; line-height: 1.75;">
+                  <li>Click <strong>Download data/skins.json</strong> above.</li>
+                  <li>If you uploaded new skin PNG files locally, download them from the Manage Skins list or place them in <code>assets/skins/</code> and <code>assets/previews/</code>.</li>
+                  <li>Replace <code>data/skins.json</code> in your repository and push to the <code>main</code> branch.</li>
+                  <li>GitHub Pages rebuilds automatically so all visitors see your updated skins.</li>
+                </ol>
+              </div>
+
+              <div class="admin-card">
+                <h2 class="section-title" style="font-size: 20px; margin-bottom: 12px;">
+                  2. Direct GitHub REST API Publish
+                </h2>
+                <p class="section-desc" style="margin-bottom: 14px;">
+                  Push <code>data/skins.json</code> (and any newly uploaded skin PNGs) directly to your GitHub
+                  repository using a Fine-Grained Personal Access Token.
+                </p>
+
+                <div class="admin-notice" style="margin-bottom: 16px;">
+                  <strong>Security Notice:</strong> Never hardcode a GitHub token in frontend JavaScript. Your
+                  token below is kept only in <code>sessionStorage</code> for this browser tab and sent directly
+                  to GitHub's API over HTTPS. For shared teams, use a GitHub Actions workflow or small serverless
+                  auth proxy instead.
+                </div>
+
+                <form id="github-publish-form">
+                  <div class="form-field">
+                    <label for="gh-repo-input" class="form-label">Repository (owner/repo)</label>
+                    <input
+                      type="text"
+                      id="gh-repo-input"
+                      class="form-input"
+                      placeholder="username/minecraft-skin-gallery"
+                      required
+                    />
+                  </div>
+                  <div class="form-grid">
+                    <div class="form-field">
+                      <label for="gh-branch-input" class="form-label">Branch</label>
+                      <input type="text" id="gh-branch-input" class="form-input" value="main" required />
+                    </div>
+                    <div class="form-field">
+                      <label for="gh-path-input" class="form-label">JSON File Path</label>
+                      <input type="text" id="gh-path-input" class="form-input" value="data/skins.json" required />
+                    </div>
+                  </div>
+                  <div class="form-field">
+                    <label for="gh-token-input" class="form-label">GitHub Personal Access Token (Session Only)</label>
+                    <input
+                      type="password"
+                      id="gh-token-input"
+                      class="form-input"
+                      placeholder="github_pat_..."
+                      required
+                    />
+                  </div>
+                  <button type="submit" class="btn btn-cyan" id="gh-publish-btn">
+                    Commit &amp; Push to GitHub
+                  </button>
+                </form>
+                <div id="gh-publish-result" style="margin-top: 14px; font-size: 13px;"></div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script type="module" src="js/admin.js"></script>
+  </body>
+</html>

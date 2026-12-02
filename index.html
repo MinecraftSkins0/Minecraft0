@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Minecraft Skin Gallery</title>
+    <meta
+      name="description"
+      content="Explore unique Minecraft skins and customize your character."
+    />
+    <meta property="og:title" content="Minecraft Skin Gallery" />
+    <meta
+      property="og:description"
+      content="Explore unique Minecraft skins and customize your character."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Outfit:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2313111f'/%3E%3Cpath d='M16 5L26 10.5V21.5L16 27L6 21.5V10.5L16 5Z' fill='%238b5cf6'/%3E%3Cpath d='M16 5L26 10.5L16 16L6 10.5L16 5Z' fill='%2322d3ee'/%3E%3Cpath d='M16 16L26 10.5V21.5L16 27V16Z' fill='%236d28d9'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header class="site-header" id="top">
+      <div class="container header-inner">
+        <a href="#home" class="brand-link" id="brand-link">
+          <svg
+            class="brand-mark"
+            viewBox="0 0 32 32"
+            fill="none"
+            aria-hidden="true"
+          >
+            <rect width="32" height="32" rx="7" fill="#1A172B" />
+            <path d="M16 6L25 11L16 16L7 11L16 6Z" fill="#22D3EE" />
+            <path d="M7 11L16 16V26L7 21V11Z" fill="#8B5CF6" />
+            <path d="M25 11L16 16V26L25 21V11Z" fill="#5B21B6" />
+          </svg>
+          <span id="site-logo-text">Minecraft Skin Gallery</span>
+        </a>
+
+        <nav class="nav-links" aria-label="Main navigation">
+          <a href="#top" class="nav-link is-active">Home</a>
+          <a href="#how-to-download" class="nav-link">How to Download</a>
+          <a href="#all-skins" class="nav-link">Skins</a>
+        </nav>
+
+        <div class="header-actions">
+          <a href="#all-skins" class="btn btn-primary btn-sm nav-cta">Skins</a>
+          <button
+            type="button"
+            class="icon-btn mobile-menu-btn"
+            id="mobile-menu-toggle"
+            aria-label="Toggle navigation menu"
+            aria-expanded="false"
+            aria-controls="mobile-drawer"
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <nav class="mobile-drawer" id="mobile-drawer" aria-label="Mobile navigation">
+        <a href="#top" class="nav-link">Home</a>
+        <a href="#how-to-download" class="nav-link">How to Download</a>
+        <a href="#all-skins" class="nav-link">Skins</a>
+      </nav>
+    </header>
+
+    <main>
+      <!-- How to Download Video Embed Section (Controlled via Admin Panel) -->
+      <section class="section-block" id="how-to-download" style="border-top: none; padding-top: 36px;">
+        <div class="container">
+          <div class="section-header">
+            <h1 class="section-title" id="tutorial-section-title">How to Download</h1>
+          </div>
+
+          <div class="tutorial-embed-only" id="tutorial-embed-card">
+            <div class="tutorial-embed-frame" id="tutorial-embed-frame"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2x2 Skins Showcase -->
+      <section class="section-block" id="all-skins">
+        <div class="container">
+          <div class="section-header">
+            <h2 class="section-title">Skins</h2>
+            <span class="section-count tabular-nums" id="gallery-count"></span>
+          </div>
+
+          <div class="skin-grid skin-grid-2x2" id="all-skins-grid"></div>
+
+          <div class="load-more-wrap" id="load-more-wrap" hidden>
+            <button type="button" class="btn btn-secondary" id="load-more-btn">Load More</button>
+            <span class="section-count tabular-nums" id="pagination-status"></span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Minimal Footer (Public links only; no admin links) -->
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-bottom" style="border-top: none; padding-top: 0;">
+          <span id="footer-copyright">© 2026 Minecraft Skin Gallery</span>
+          <a href="mailto:hello@minecraftskingallery.example" class="footer-link" id="footer-contact-link">
+            hello@minecraftskingallery.example
+          </a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Skin Details Modal (opens when clicking any skin image/title) -->
+    <div
+      class="modal-backdrop"
+      id="skin-detail-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="detail-skin-title"
+    >
+      <div class="modal-panel">
+        <button
+          type="button"
+          class="icon-btn modal-close-btn"
+          id="detail-close-btn"
+          aria-label="Close skin details"
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+
+        <div class="detail-layout">
+          <div class="detail-viewer-box">
+            <div class="detail-stage">
+              <img
+                id="detail-preview-img"
+                src=""
+                alt=""
+                referrerpolicy="no-referrer"
+              />
+              <canvas
+                id="detail-3d-canvas"
+                width="640"
+                height="480"
+                hidden
+              ></canvas>
+            </div>
+
+            <div class="detail-viewer-controls">
+              <div class="view-mode-switch" role="group" aria-label="Preview mode">
+                <button type="button" class="view-mode-btn is-active" id="mode-render-btn">
+                  Preview Image
+                </button>
+                <button type="button" class="view-mode-btn" id="mode-3d-btn">
+                  Interactive 3D
+                </button>
+              </div>
+
+              <div class="detail-3d-toggles" id="detail-3d-toggles" hidden>
+                <button type="button" class="btn btn-ghost btn-sm" id="toggle-spin-btn">
+                  Walk &amp; Spin
+                </button>
+                <button type="button" class="btn btn-ghost btn-sm" id="toggle-overlay-btn">
+                  Outer Layer: On
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="detail-info">
+            <div class="detail-meta-line" id="detail-meta-line"></div>
+            <h2 class="detail-title" id="detail-skin-title"></h2>
+            <p class="detail-description" id="detail-skin-description"></p>
+
+            <div class="detail-specs">
+              <div>
+                <span class="detail-spec-label">Arm Model</span>
+                <span class="detail-spec-value" id="detail-spec-model"></span>
+              </div>
+              <div>
+                <span class="detail-spec-label">Format</span>
+                <span class="detail-spec-value">64×64 PNG</span>
+              </div>
+            </div>
+
+            <div class="detail-download-row">
+              <button type="button" class="btn btn-primary" id="detail-download-btn">
+                Download
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script type="module" src="js/app.js"></script>
+  </body>
+</html>

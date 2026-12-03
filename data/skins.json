@@ -25,6 +25,61 @@
   ],
   "skins": [
     {
+      "id": "frog-girl-minecraft-skin",
+      "title": "Frog Girl Minecraft Skin",
+      "category": "Girls",
+      "model": "Classic",
+      "description": "Minecraft Skins",
+      "previewImage": "assets/previews/frog-girl-minecraft-skin.jpg",
+      "downloadUrl": "https://link-center.net/8336413/grmuvYgRYNSS",
+      "featured": false,
+      "createdAt": "2026-12-03"
+    },
+    {
+      "id": "footballer-skin",
+      "title": "Footballer Skin",
+      "category": "Boys",
+      "model": "Classic",
+      "description": "Minecraft Skin",
+      "previewImage": "assets/previews/footballer-skin.jpg",
+      "downloadUrl": "https://link-hub.net/8336413/ka0aXrvdsyAy",
+      "featured": false,
+      "createdAt": "2026-12-03"
+    },
+    {
+      "id": "itachi-uchiha-minecraft-skin",
+      "title": "Itachi Uchiha Minecraft Skin",
+      "category": "Anime",
+      "model": "Classic",
+      "description": "Minecraft Skins",
+      "previewImage": "assets/previews/itachi-uchiha-minecraft-skin.jpg",
+      "downloadUrl": "https://link-hub.net/8336413/3juvfadGKe90",
+      "featured": false,
+      "createdAt": "2026-12-03"
+    },
+    {
+      "id": "luffy-minecraft-skin",
+      "title": "Luffy Minecraft Skin",
+      "category": "Anime",
+      "model": "Classic",
+      "description": "Minecraft Skins.",
+      "previewImage": "assets/previews/luffy-minecraft-skin.jpg",
+      "downloadUrl": "https://linkvertise.com/8336413/6JIpt14WLlHa",
+      "featured": false,
+      "createdAt": "2026-12-03"
+    },
+    {
+      "id": "zenitsu-minecraft-skin",
+      "title": "Zenitsu Minecraft Skin",
+      "category": "Anime",
+      "model": "Classic",
+      "description": "Minecraft Skins.",
+      "previewImage": "assets/previews/zenitsu-minecraft-skin.jpg",
+      "downloadUrl": "https://link-hub.net/8336413/yvDYLV3BVw7D",
+      "featured": false,
+      "createdAt": "2026-12-03"
+    },
+    {
       "id": "sukuna-minecraft-skin",
       "title": "Sukuna Minecraft Skin",
       "category": "Anime",

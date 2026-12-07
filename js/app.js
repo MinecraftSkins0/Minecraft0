@@ -176,9 +176,42 @@ function createSkinCardElement(skin) {
   return card;
 }
 
-function parseEmbedUrl(rawUrl) {
-  const url = String(rawUrl || '').trim();
-  if (!url) return null;
+function extractIframeSrc(rawInput) {
+  if (!/<iframe\b/i.test(rawInput)) return null;
+  try {
+    const doc = new DOMParser().parseFromString(rawInput, 'text/html');
+    const iframe = doc.querySelector('iframe');
+    const src = iframe?.getAttribute('src')?.trim() || '';
+    if (/^https?:\/\//i.test(src)) {
+      return src;
+    }
+  } catch {
+    // fallback regex if DOMParser fails
+  }
+  const match = rawInput.match(/<iframe[^>]+src=["'](https?:\/\/[^"']+)["']/i);
+  return match ? match[1].trim() : null;
+}
+
+function parseEmbedUrl(rawInput) {
+  const raw = String(rawInput || '').trim();
+  if (!raw) return null;
+
+  // Support full HTML embed codes (Jumpshare <div><iframe>...</iframe></div>, YouTube, Vimeo, etc.)
+  const extractedSrc = extractIframeSrc(raw);
+  const url = extractedSrc || raw;
+
+  // Jumpshare embed / share / short links
+  if (/^https?:\/\/(?:www\.)?(?:jumpshare\.com|jmp\.sh)\//i.test(url)) {
+    const jsEmbedMatch = url.match(/jumpshare\.com\/embed\/([A-Za-z0-9_-]+)/i);
+    if (jsEmbedMatch) {
+      return { type: 'iframe', src: url };
+    }
+    const jsShareMatch = url.match(/(?:jumpshare\.com\/(?:s|v)|jmp\.sh\/(?:s|v)?)\/?([A-Za-z0-9_-]+)/i);
+    if (jsShareMatch) {
+      return { type: 'iframe', src: `https://jumpshare.com/embed/${jsShareMatch[1]}` };
+    }
+    return { type: 'iframe', src: url };
+  }
 
   const ytMatch = url.match(
     /(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/
@@ -212,7 +245,7 @@ function buildTutorialFrameMarkup(cfg) {
   const parsed = parseEmbedUrl(cfg.tutorialEmbedUrl);
 
   if (parsed?.type === 'iframe') {
-    return `<iframe src="${escapeHtml(parsed.src)}" title="${escapeHtml(title)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>`;
+    return `<iframe src="${escapeHtml(parsed.src)}" title="${escapeHtml(title)}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" webkitallowfullscreen mozallowfullscreen allowfullscreen loading="lazy"></iframe>`;
   }
 
   if (parsed?.type === 'video') {

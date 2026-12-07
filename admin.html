@@ -297,19 +297,19 @@
                       <span>Show Embedded View in "How to Download" Section</span>
                     </label>
                   </div>
-                  <div class="form-field">
-                    <label for="setting-tutorial-embed-url" class="form-label">How to Download Video URL (YouTube / Vimeo)</label>
-                    <input
-                      type="text"
+                  <div class="form-field full-span">
+                    <label for="setting-tutorial-embed-url" class="form-label">How to Download Video URL or Embed Code (Jumpshare / YouTube / Vimeo)</label>
+                    <textarea
                       id="setting-tutorial-embed-url"
-                      class="form-input"
-                      placeholder="https://www.youtube.com/watch?v=... or https://vimeo.com/..."
-                    />
+                      class="form-textarea"
+                      style="min-height: 76px;"
+                      placeholder="Paste Jumpshare embed code (&lt;div&gt;&lt;iframe src=&quot;https://jumpshare.com/embed/...&quot;&gt;&lt;/iframe&gt;&lt;/div&gt;), Jumpshare link, YouTube URL, or Vimeo URL"
+                    ></textarea>
                     <span class="form-hint">
-                      Paste any YouTube, Vimeo, or direct <code>.mp4</code> URL to embed in 16:9.
+                      Supports full Jumpshare <code>&lt;iframe&gt;</code> embed code, Jumpshare share/embed links, YouTube, Vimeo, or direct <code>.mp4</code> URLs in 16:9.
                     </span>
                   </div>
-                  <div class="form-field">
+                  <div class="form-field full-span">
                     <label for="setting-tutorial-embed-title" class="form-label">Embed Caption / Title</label>
                     <input
                       type="text"

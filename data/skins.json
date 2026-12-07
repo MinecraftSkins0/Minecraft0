@@ -8,10 +8,10 @@
     "aboutText": "Original 64×64 Minecraft skins for Java and Bedrock. Preview in 3D and download PNGs directly.",
     "contactEmail": "hello@minecraftskingallery.example",
     "copyrightText": "© 2026 Minecraft Skin Gallery. Not an official Minecraft product.",
-    "featuredHeroSkinId": "amethyst-warden",
+    "featuredHeroSkinId": "",
     "showTutorialEmbed": true,
-    "tutorialEmbedTitle": "Quick Skin Setup Guide",
-    "tutorialEmbedUrl": "",
+    "tutorialEmbedTitle": "How to download skin.",
+    "tutorialEmbedUrl": "<div style=\"position: relative; padding-bottom: 56.25%; height: 0;\"><iframe id=\"js_video_iframe\" src=\"https://jumpshare.com/embed/mXT6mrbCv6ibTmYUmFXg\" frameborder=\"0\" webkitallowfullscreen mozallowfullscreen allowfullscreen style=\"position: absolute; top: 0; left: 0; width: 100%; height: 100%;\"></iframe></div>",
     "adminPasswordHash": "9528d8fd49dac1488bbba26dd114c147511f42934f07f412b7c0a0d370e39c84"
   },
   "categories": [
